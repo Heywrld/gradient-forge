@@ -29,11 +29,14 @@ function ColorField({ label, value, required, onChange }: ColorFieldProps) {
     else setText(value);
   }
 
+  // Provide a default color for the color input when value is empty (required by HTML spec)
+  const colorInputValue = (isValid ? text : value) || '#000000';
+
   return (
     <div className="flex items-center gap-3">
       <input
         type="color"
-        value={isValid ? text : value}
+        value={colorInputValue}
         onChange={(e) => {
           setText(e.target.value);
           onChange(e.target.value);
